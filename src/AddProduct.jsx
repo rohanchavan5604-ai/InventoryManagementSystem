@@ -1,5 +1,5 @@
 import React from "react";
-import {useState} from "react";
+import {useState,useEffect} from "react";
 import axios from "axios";
 
 function AddProduct() {
@@ -11,6 +11,15 @@ function AddProduct() {
     let [minstocklevel, setMinStockLevel] = useState("");
     let [brand, setBrand] = useState("");
     let [image, setImage] = useState("");
+
+    let [categories, setCategories] = useState([]);
+
+    useEffect(() => {
+        axios.get("http://localhost:8080/findallcategories")
+            .then(response => {console.log(response.data);
+            setCategories(response.data)})
+            .catch(error => console.error(error));
+    }, []);
 
     let handleimage = (e) => {
         let file = e.target.files[0]
@@ -24,7 +33,7 @@ function AddProduct() {
         e.preventDefault();
         let product={name, price, productcode, quantity, description, minstocklevel, brand, image};
         axios.post("http://localhost:8080/addproduct", product)
-        .then((response) => {alert(response.data);})
+        .then((response) =>  {alert(response.data);})
         .catch((error) => {console.error(error);});
     }
   return (
@@ -138,6 +147,19 @@ function AddProduct() {
               ></textarea>
             </div>
 
+            {/* Category */}
+            <div className="col-md-6 mb-3">
+              <label className="form-label">Category</label>
+              <select>
+                <option value="">Select Category</option>{
+                  categories.map((c) => (
+                    <>
+                    <option value={c.categoryid}>{c.categoryid}  {c.name} </option>
+                    </>
+                  ))
+                }
+              </select>
+            </div>
           </div>
 
           {/* Buttons */}

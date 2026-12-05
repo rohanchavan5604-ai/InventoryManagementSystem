@@ -67,7 +67,8 @@ export default function ViewProduct() {
             <SearchProduct setSearchResult={setSearchResult}></SearchProduct>
             <div className="container mt-4 mb-4">
                 <div className="row">
-                    {products.map(product => (
+                    {(searchresult.length > 0 ? searchresult : products)
+                    .map(product => (
                         <div className="col-md-4 mb-4" key={product.productid}>
                             <div className="card shadow" style={{ width: "18rem" }}>
                                 <img src={product.image} className="card-img-top" alt={product.name} style={{ height: "200px" }} />

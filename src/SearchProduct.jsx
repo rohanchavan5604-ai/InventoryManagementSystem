@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import axios from 'axios'
 
-export default function SearchProduct() {
+export default function SearchProduct(props) {
 
     let [searchby, setSearchBy] = useState("");
     let [keyword, setKeyword] = useState("");
@@ -21,10 +21,6 @@ export default function SearchProduct() {
             let producode = Number(keyword);
             url = `http://localhost:8080/findbyproductcode?productcode=${producode}`;
         }
-        else if (searchby =="categoryid") {
-            let categoryid = Number(keyword);
-            url = `http://localhost:8080/findbycategoryid?categoryid=${categoryid}`;
-        }
         else if (searchby == "outofstock") {
             url = "http://localhost:8080/findoutofstock";
         }
@@ -41,17 +37,19 @@ export default function SearchProduct() {
             if(Array.isArray(response.data)){
                 if(response.data.length==0){
                     alert(`No Search Result Found for ${keyword}`);
+                    props.setSearchResult([]);
                 }
                 else{
-                    //
+                    props.setSearchResult(response.data);
                 }
             }else{
                 let arr= Object.keys(response.data)
                 if(arr.length==0){
                     alert(`No Search Result Found for ${keyword}`);
+                    props.setSearchResult([]);
                 }
                 else{
-                    //
+                    props.setSearchResult([response.data]);
                 }
             }
         })
@@ -93,7 +91,6 @@ export default function SearchProduct() {
                             <option value="name">Search By Name</option>
                             <option value="brand">Search By Brand</option>
                             <option value="productcode">Search By Product Code</option>
-                            <option value="categoryid">Search By Category ID</option>
                             <option value="outofstock">Out Of Stock</option>
                             <option value="lowstock">Low Stock</option>
                             <option value="availablestock">Available Stock</option>
