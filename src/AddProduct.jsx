@@ -13,6 +13,7 @@ function AddProduct() {
     let [image, setImage] = useState("");
 
     let [categories, setCategories] = useState([]);
+    let [categoryid, setCategoryId] = useState(0); 
 
     useEffect(() => {
         axios.get("http://localhost:8080/findallcategories")
@@ -31,7 +32,7 @@ function AddProduct() {
     
     let addprod = (e) => {
         e.preventDefault();
-        let product={name, price, productcode, quantity, description, minstocklevel, brand, image};
+        let product={name, price, productcode, quantity, description, minstocklevel, brand, image,category:{"categoryid":categoryid}};
         axios.post("http://localhost:8080/addproduct", product)
         .then((response) =>  {alert(response.data);})
         .catch((error) => {console.error(error);});
@@ -150,7 +151,7 @@ function AddProduct() {
             {/* Category */}
             <div className="col-md-6 mb-3">
               <label className="form-label">Category</label>
-              <select>
+              <select onChange={(e) => setCategoryId(e.target.value)}>
                 <option value="">Select Category</option>{
                   categories.map((c) => (
                     <>

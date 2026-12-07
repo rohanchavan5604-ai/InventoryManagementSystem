@@ -81,7 +81,7 @@ export default function ViewProduct() {
                                         <strong>Min Stock:</strong> {product.minstocklevel}<br />
                                         <strong>Brand:</strong> {product.brand}<br />
                                         <strong>Description:</strong> {product.description}<br />
-                                        <strong>Category ID:</strong> {product.categoryid}
+                                        <strong>Category ID:</strong> {product.category.categoryid}<br />
                                     </p>
                                     <div className="d-flex gap-3">
                                         <button className="btn btn-outline-danger" onClick={() => deleteproduct(product.productid)}>Delete</button>
