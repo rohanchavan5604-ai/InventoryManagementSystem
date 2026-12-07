@@ -31,3 +31,37 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Spring Boot Security ###
+**/application.properties
+**/application-*.properties
+**/application.yml
+**/application.yaml
+**/application-*.yml
+**/application-*.yaml
+
+### Allow Example Configuration ###
+!**/application-example.properties
+!**/application-example.yml
+
+### Environment Variables ###
+.env
+.env.*
+!.env.example
+
+### Secrets and Credentials ###
+**/*secret*
+**/*credentials*
+**/*password*
+**/*token*
+
+### Certificate Files ###
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+### Logs ###
+*.log
+logs/

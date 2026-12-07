@@ -57,14 +57,14 @@ public class ProductService {
         if (newprod.getDescription() != null) {
             existingprod.setDescription(newprod.getDescription());
         }
-        if (newprod.getCategoryid() != 0) {
-            existingprod.setCategoryid(newprod.getCategoryid());
-        }
         if (newprod.getMinstocklevel() != 0.0) {
             existingprod.setMinstocklevel(newprod.getMinstocklevel());
         }
         if (newprod.getPrice() != 0.0) {
             existingprod.setPrice(newprod.getPrice());
+        }
+        if(newprod.getImage()!=null){
+            existingprod.setImage(newprod.getImage());
         }
         presp.save(existingprod);
 
@@ -86,24 +86,16 @@ public class ProductService {
         return presp.findByProductcode(productcode);
     }
 
-    //find by category id
-    public List<Product> findbycategoryid(int categoryid){
-        return presp.findByCategoryid(categoryid);
+    public List<Product>findoutofstock(){
+        return presp.findoutofstock();
     }
 
-    //find by price
-    public List<Product>findbyprice(double price){
-        return presp.findByPrice(price);
+    public List<Product>findlowstock(){
+        return presp.findlowstock();
     }
 
-    //find by price gt
-    public List<Product>findbypricegt(double price){
-        return presp.findByPriceGreaterThan(price);
-    }
-
-    //find by price lt
-    public List<Product>findbypricelt(double price){
-        return presp.findByPriceLessThan(price);
+    public List<Product>findavailablestock(){
+        return presp.findavailablestock();
     }
 
 }

@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@CrossOrigin
 @RestController
 public class ProductController {
 
@@ -57,35 +58,25 @@ public class ProductController {
         return service.findbybrand(brand);
     }
 
-
     //find product by product code
     @GetMapping("/findbyproductcode")
     public Product findbyproductcode(@RequestParam long productcode) {
         return service.findbyproduct(productcode);
     }
 
-    // find product by categoryid
-    @GetMapping("/findbycategoryid")
-    public List<Product> findbycategoryid(@RequestParam int categoryid) {
-        return service.findbycategoryid(categoryid);
+    @GetMapping("/findoutofstock")
+    public List<Product> findoutofstock(){
+        return service.findoutofstock();
     }
 
-    // find product by price
-    @GetMapping("/findbyprice")
-    public List<Product> findbyprice(@RequestParam double price) {
-        return service.findbyprice(price);
+    @GetMapping("/findlowstock")
+    public List<Product>findlowstock(){
+        return service.findlowstock();
     }
 
-    //find product by price gt
-    @GetMapping("/findbypricegt")
-    public List<Product> findbypricegt(@RequestParam double price) {
-        return service.findbypricegt(price);
-    }
-
-    // findproduct by price less than
-    @GetMapping("/findbypricelt")
-    public List<Product> findbypricelt(@RequestParam double price) {
-        return service.findbypricelt(price);
+    @GetMapping("/findavailablestock")
+    public List<Product>findavailablestock(){
+        return service.findavailablestock();
     }
 
 }

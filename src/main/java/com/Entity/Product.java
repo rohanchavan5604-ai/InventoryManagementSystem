@@ -1,11 +1,11 @@
 package com.Entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Product {
@@ -17,10 +17,17 @@ public class Product {
     long productcode;
     double quantity;
     String description;
-    int categoryid;
     double minstocklevel;
     String brand;
-    LocalDate expirydate;
+    String image;
+    @ManyToOne
+            @JoinColumn(name = "categoryid")
+            @JsonIgnoreProperties("products")
+    Category category;
+
+    @OneToMany(mappedBy = "product")
+            @JsonIgnoreProperties("product")
+    List<StockTransaction> stocktransactionlist=new ArrayList<>();
 
     public Product() {
     }
@@ -73,14 +80,6 @@ public class Product {
         this.description = description;
     }
 
-    public int getCategoryid() {
-        return categoryid;
-    }
-
-    public void setCategoryid(int categoryid) {
-        this.categoryid = categoryid;
-    }
-
     public double getMinstocklevel() {
         return minstocklevel;
     }
@@ -97,11 +96,27 @@ public class Product {
         this.brand = brand;
     }
 
-    public LocalDate getExpirydate() {
-        return expirydate;
+    public String getImage() {
+        return image;
     }
 
-    public void setExpirydate(LocalDate expirydate) {
-        this.expirydate = expirydate;
+    public void setImage(String image) {
+        this.image = image;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
+    public List<StockTransaction> getStocktransactionlist() {
+        return stocktransactionlist;
+    }
+
+    public void setStocktransactionlist(List<StockTransaction> stocktransactionlist) {
+        this.stocktransactionlist = stocktransactionlist;
     }
 }

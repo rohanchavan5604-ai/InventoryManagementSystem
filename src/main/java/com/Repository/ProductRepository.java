@@ -2,6 +2,7 @@ package com.Repository;
 
 import com.Entity.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -18,17 +19,14 @@ public interface ProductRepository extends JpaRepository<Product, Integer> {
     //find product by product code
     public Product findByProductcode(long code);
 
-    //find product by categoryid
-    public List<Product> findByCategoryid(int categoryid);
+    @Query(value = "select * from product where quantity=0",nativeQuery = true)
+    public List<Product> findoutofstock();
 
-    //find product by price
-    public List<Product> findByPrice(double price);
+    @Query(value = "select * from product where quantity>0 and quantity<=minstocklevel",nativeQuery = true)
+    public List<Product> findlowstock();
 
-    //find product by price gt
-    public List<Product>findByPriceGreaterThan(double price);
-
-    //find product by price lt
-    public List<Product>findByPriceLessThan(double price);
+    @Query(value = "select * from product where quantity>minstocklevel",nativeQuery = true)
+    public List<Product> findavailablestock();
 
 
 }
