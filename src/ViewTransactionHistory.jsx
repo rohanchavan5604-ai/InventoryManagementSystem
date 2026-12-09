@@ -17,7 +17,7 @@ export default function ViewTransactionHistory() {
     },[]);
 
     let searchtransaction = () => {
-        if(productid === ""){
+        if(productid == ""){
             alert("Please enter product id");
             return;
         }
