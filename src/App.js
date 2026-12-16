@@ -8,6 +8,12 @@ import ViewTransactionHistory from './ViewTransactionHistory';
 import { BrowserRouter, Routes , Route } from 'react-router-dom';
 import AdminDashboard from './AdminDashboard';
 import StaffDashboard from './StaffDashboard';
+import ShowProducts from './ShowProducts';
+import AddStaff from './AddStaff';
+import ViewStaff from './ViewStaff';
+import RegisterUser from './RegisterUser';
+import Login from './Login';
+
 
 function App() {
   return (
@@ -24,7 +30,12 @@ function App() {
       <Route path="/viewtransactionhistory" element={<ViewTransactionHistory/>}/>
 
       <Route path="/admindashboard" element={<AdminDashboard/>}/>
+      <Route path="/showproducts" element={<ShowProducts/>} />
       <Route path="/staffdashboard" element={<StaffDashboard />} />
+      <Route path="/addstaff" element={<AddStaff />} />
+      <Route path="/viewstaff" element={<ViewStaff />} />
+      <Route path="/register" element={<RegisterUser/>}/>
+      <Route path="/login" element={<Login/>}/>
       
 
     </Routes>
