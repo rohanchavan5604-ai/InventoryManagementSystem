@@ -1,32 +1,40 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import './navbar.css'
 
-export default function StaffNavbar() {
+export default function StaffNavbar(props) {
+    let user = JSON.parse(localStorage.getItem("userinfo"));
+    let navigate = useNavigate();
+
+    let logout = () => {
+        localStorage.removeItem("userinfo");
+        // localStorage.removeItem("isloggedin")
+        props.setisloggedin(false);
+
+        navigate("/");
+    }
+
     return (
-        <div>
-            <nav class="navbar navbar-expand-lg navbar-info bg-info p-4">
-                <div class="container-fluid">
-                    <a class="navbar-brand" href="#">Inventory Management</a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                            
-                            <li class="nav-item">
-                                <Link to="/showproducts" className="nav-link">Show Products</Link>
-                            </li>
-                            <li class="nav-item">
-                                <Link to="/stocktransaction" className="nav-link">Stock IN / Stock OUT</Link>
-                            </li>
-                            <li class="nav-item">
-                                <Link to="/viewtransactionhistory" className="nav-link">View Transaction History</Link>
-                            </li>
-                        </ul>
-                    </div>
+        <nav className="navbar navbar-expand-xl">
+            <div className="container-fluid">
+
+                <Link className="navbar-brand" to="/">Inventory Management</Link>
+
+                <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#staffNavbar">
+                    <span className="navbar-toggler-icon"></span>
+                </button>
+
+                <div className="collapse navbar-collapse" id="staffNavbar">
+                    <ul className="navbar-nav">
+                        <li className="nav-item"><Link to="/showproducts" className="nav-link">Show Products</Link></li>
+                        <li className="nav-item"><Link to="/stocktransaction" className="nav-link">Stock IN / Stock OUT</Link></li>
+                        <li className="nav-item"><Link to="/viewtransactionhistory" className="nav-link">View Transaction History</Link></li>
+                    </ul>
+
+                    <span className="nav-welcome">Welcome, {user?.firstname || "Staff"} 👋</span>
+                    <button className="nav-logout" onClick={logout}>Logout</button>
                 </div>
-            </nav>
-        </div>
+            </div>
+        </nav>
     )
 }

@@ -5,7 +5,7 @@ import ViewProduct from './ViewProduct';
 import CategoryManagement from './CategoryManagement';
 import StockTransaction from './StockTransaction';
 import ViewTransactionHistory from './ViewTransactionHistory';
-import { BrowserRouter, Routes , Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import AdminDashboard from './AdminDashboard';
 import StaffDashboard from './StaffDashboard';
 import ShowProducts from './ShowProducts';
@@ -14,36 +14,71 @@ import ViewStaff from './ViewStaff';
 import RegisterUser from './RegisterUser';
 import Login from './Login';
 
+import Home from './Home';
+import Aboutus from './Aboutus';
+import Contactus from './Contactus';
+import Services from './Services';
+import ProtectedRoute from './ProtectedRoute';
+import { useState } from 'react';
+import AdminNavbar from './AdminNavbar';
+import StaffNavbar from './StaffNavbar';
 
 function App() {
-  return (
-    <div className="App">
-       
-    <BrowserRouter>
+    let [isloggedin,setisloggedin]=useState(JSON.parse(localStorage.getItem("isloggedin")))
+    return (
+        <div className="App">
+            <BrowserRouter>
 
-    <Routes>
+            <ApplicationContext isloggedin={isloggedin} setisloggedin={setisloggedin}></ApplicationContext>
 
-      <Route path="/addproduct" element={<AddProduct/>}/>
-      <Route path="/viewproduct" element={<ViewProduct/>}/> 
-      <Route path="/categorymanagement" element={<CategoryManagement/>}/>
-      <Route path="/stocktransaction" element={<StockTransaction/>}/>
-      <Route path="/viewtransactionhistory" element={<ViewTransactionHistory/>}/>
+                <Routes>
 
-      <Route path="/admindashboard" element={<AdminDashboard/>}/>
-      <Route path="/showproducts" element={<ShowProducts/>} />
-      <Route path="/staffdashboard" element={<StaffDashboard />} />
-      <Route path="/addstaff" element={<AddStaff />} />
-      <Route path="/viewstaff" element={<ViewStaff />} />
-      <Route path="/register" element={<RegisterUser/>}/>
-      <Route path="/login" element={<Login/>}/>
-      
+                    <Route path="/" element={<Home />} />
+                    <Route path="/aboutus" element={<Aboutus />} />
+                    <Route path="/contactus" element={<Contactus />} />
+                    <Route path="/services" element={<Services />} />
 
-    </Routes>
+                    <Route path="/login" element={<Login setisloggedin={setisloggedin} />} />
+                    <Route path="/register" element={<RegisterUser />} />
 
-    </BrowserRouter>
+                    <Route path="/addproduct" element={<ProtectedRoute><AddProduct /></ProtectedRoute>} />
 
-    </div>
-  );
+                    <Route path="/viewproduct" element={<ProtectedRoute><ViewProduct /></ProtectedRoute>} />
+
+                    <Route path="/categorymanagement" element={<ProtectedRoute><CategoryManagement /></ProtectedRoute>} />
+
+                    <Route path="/stocktransaction" element={<ProtectedRoute><StockTransaction /></ProtectedRoute>} />
+
+                    <Route path="/viewtransactionhistory" element={<ProtectedRoute><ViewTransactionHistory /></ProtectedRoute>} />
+
+                    <Route path="/admindashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+
+                    <Route path="/showproducts" element={<ProtectedRoute><ShowProducts /></ProtectedRoute>} />
+
+                    <Route path="/staffdashboard" element={<ProtectedRoute><StaffDashboard /></ProtectedRoute>} />
+
+                    <Route path="/addstaff" element={<ProtectedRoute><AddStaff /></ProtectedRoute>} />
+
+                    <Route path="/viewstaff" element={<ProtectedRoute><ViewStaff /></ProtectedRoute>} />
+
+                </Routes>
+            </BrowserRouter>
+        </div>
+    );
 }
 
 export default App;
+
+function ApplicationContext(props){
+
+let user = JSON.parse(localStorage.getItem("userinfo"))
+
+    return(
+        <div>
+             {
+                props.isloggedin && (user?.role.toLowerCase()=="admin"?<AdminNavbar setisloggedin={props.setisloggedin}/>:<StaffNavbar setisloggedin={props.setisloggedin}/>)
+             }
+        </div>
+    )
+
+}

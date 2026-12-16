@@ -36,8 +36,6 @@ export default function AdminDashboard() {
                 Welcome to the Admin Dashboard
             </h1>
 
-            <AdminNavbar />
-
             <div className="container-fluid mt-4">
 
                 <h2 className="text-center text-white fw-bold p-3 rounded-4 shadow mb-4"

@@ -59,9 +59,6 @@ export default function StaffDashboard() {
                 Welcome to Staff Dashboard
             </h1>
 
-            {/* Staff Navbar */}
-            <StaffNavbar />
-
             {/* Dashboard Overview */}
             <div className="container-fluid mt-4">
 
