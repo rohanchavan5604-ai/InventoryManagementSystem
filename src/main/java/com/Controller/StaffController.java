@@ -24,4 +24,9 @@ public class StaffController {
         return service.findallstaff();
     }
 
+    @GetMapping("/findstaffbyid")
+    public Staff findstaffbyid(@RequestParam int staffid){
+        return service.findstaffbyid(staffid);
+    }
+
 }

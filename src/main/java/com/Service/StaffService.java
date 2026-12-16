@@ -22,4 +22,8 @@ public class StaffService {
       return   sresp.findAll();
     }
 
+    public Staff findstaffbyid(int staffid){
+        return sresp.findById(staffid) .orElse(null);
+    }
+
 }
